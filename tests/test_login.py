@@ -1,16 +1,4 @@
-import pytest
-from selenium import webdriver
 from selenium.webdriver.common.by import By
-
-URL = "https://www.saucedemo.com"
-
-
-@pytest.fixture
-def driver():
-    driver = webdriver.Chrome()
-    driver.get(URL)
-    yield driver
-    driver.quit()
 
 
 def test_login_success(driver):
