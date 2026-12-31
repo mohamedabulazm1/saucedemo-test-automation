@@ -1,6 +1,9 @@
 import pytest
 from selenium import webdriver
-from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+from pages.login_page import LoginPage
 
 URL = "https://www.saucedemo.com"
 
@@ -15,7 +18,6 @@ def driver():
 
 @pytest.fixture
 def logged_in_driver(driver):
-    driver.find_element(By.ID, "user-name").send_keys("standard_user")
-    driver.find_element(By.ID, "password").send_keys("secret_sauce")
-    driver.find_element(By.ID, "login-button").click()
+    LoginPage(driver).login("standard_user", "secret_sauce")
+    WebDriverWait(driver, 10).until(EC.url_contains("inventory"))
     return driver
